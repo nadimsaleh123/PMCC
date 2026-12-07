@@ -8,7 +8,12 @@
  * Submissions go to info@pmcclb.com through FormSubmit's AJAX endpoint — a
  * static site has no server, and this keeps the enquiry in the inbox the
  * company already reads. (Activated: the confirmation link was clicked.)
+ *
+ * A copy goes to LEADS_COPY, the inbox the Lead Desk agent reads on the Mac
+ * mini: it logs each enquiry and drafts a reply for a person to send. During
+ * the pilot (Dec 2026) this is a test Gmail.
  */
+const LEADS_COPY = "pmcc.leads@gmail.com";
 import { useState } from "react";
 import { company, project } from "../data/content";
 import { track } from "../lib/analytics";
@@ -98,7 +103,9 @@ export default function LeadForm({ tone = "light", source = "site", showWhatsApp
           phone: `${data.dial} ${data.phone}`,
           country,
           email: data.email || "not provided",
+          page: source,
           _subject: `Price list request: ${project.name} (${data.name}, ${country})`,
+          _cc: LEADS_COPY,
           _template: "table",
           _captcha: "false",
         }),
