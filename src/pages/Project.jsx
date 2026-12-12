@@ -102,7 +102,7 @@ function Introduction() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Fade className="mt-14">
           <p className="max-w-2xl font-sans text-base leading-relaxed text-bone/85">
-            A gated development on the green ridge above the coast, twenty minutes from
+            A gated development on the green ridge above the coast, twenty-five minutes from
             Beirut and a world away from it. One boutique building, four full-floor
             residences, gardens terraced into the hillside, and an elevator to every level.
           </p>
@@ -187,7 +187,7 @@ function TheView() {
             <span className="text-stone"> m</span>
           </p>
           <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-bone/85">
-            above the sea. The valley below, the mountains across, and Beirut twenty
+            above the sea. The valley below, the mountains across, and Beirut twenty-five
             minutes down the hill.
           </p>
         </div>

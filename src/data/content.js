@@ -179,7 +179,7 @@ export const project = {
   claim: ["One residence", "per floor."],
   sub: "A boutique building of four full-floor, four-bedroom residences on a terraced garden site among the umbrella pines. Developed, managed and built by PMCC.",
   narrative: [
-    "Daher el Souane sits on the green ridge above the Beirut coast, a village of stone houses and pine gardens twenty minutes from the city and a world away from it.",
+    "Daher el Souane sits on the green ridge above the Beirut coast, a village of stone houses and pine gardens twenty-five minutes from the city and a world away from it.",
     "On plot 563, A20/partners drew a building that steps with the slope instead of flattening it: sandstone volumes under a terracotta roof, black metal gables glazed to the view, gardens terraced into the hillside.",
     "There are no corridors of doors here. The building holds four apartments, one per floor. Each takes the whole floor and has four bedrooms. Parking sits in the basement, and the elevator serves every level.",
   ],
@@ -262,8 +262,8 @@ export const project = {
   },
   /**
    * Drive times are typical light-traffic figures, consistent with the
-   * "twenty minutes from the city" already in the narrative. Update here if
-   * the owner measures different ones.
+   * "twenty-five minutes from the city" in the narrative. Set by the owner
+   * on 11 Dec 2026: Beirut 25, ABC Dbayeh 20, airport 35.
    */
   /**
    * From the developer's own project book (Dahr el Sawan — Private
@@ -283,7 +283,7 @@ export const project = {
     ],
     domain: [
       "Gated domain with a single controlled entrance",
-      "Guard post and security system across the project",
+      "Security system across the project",
       "Covered parking with each residence, plus visitor parking",
       "Dedicated water storage and boiler plant in the basement",
       "Hard and soft landscaping throughout the grounds",
@@ -293,8 +293,8 @@ export const project = {
     line: "On the green ridge above the coast. Close enough to use the city, far enough not to hear it.",
     altitude: "900",
     driveTimes: [
-      { place: "Beirut", minutes: 20 },
-      { place: "ABC Dbayeh", minutes: 15 },
+      { place: "Beirut", minutes: 25 },
+      { place: "ABC Dbayeh", minutes: 20 },
       { place: "Airport", minutes: 35 },
     ],
     note: "Typical driving times in light traffic.",
@@ -316,7 +316,7 @@ export const book563 = {
     h: 1243,
   },
   locationBlurb:
-    "Dahr el Sawan sits in the green hills above Beirut, a fifteen-minute drive from the city. The community is gated, with a 24/7 guard post, at 900 m above sea level. Fresh air, mountain views, and the Metn Highway minutes away.",
+    "Dahr el Sawan sits in the green hills above Beirut, a twenty-five-minute drive from the city. The community is gated, at 900 m above sea level. Fresh air, mountain views, and the Metn Highway minutes away.",
   map: { src: "/im/dsw-map-region.webp", alt: "Satellite map of the area: the project location above the Metn Highway exit, between Baabdat and Dahr el Sawan", caption: "Exit Metn Highway · Chalimar roundabout · Dahr el Sawan" },
   closeUp: [
     { src: "/im/dsw-entry-1760.webp", small: "/im/dsw-entry-1000.webp", alt: "The entrance: the stone gate, driveway and planted forecourt" },
@@ -326,7 +326,7 @@ export const book563 = {
     { title: "Envelope finishes", items: [
       "Façade finished with natural stone (100%)",
       "Aluminum false ceiling and handrails for the balconies",
-      "Double-glazing Sidem 2000 aluminum with electric rolling shutters by FOLDA",
+      "Double-glazing Technal GX aluminum with electric rolling shutters by FOLDA",
     ] },
     { title: "Flooring", items: [
       "60×60 cm Botticino marble or equivalent for the reception, dining, guest area and main terraces",
@@ -367,7 +367,6 @@ export const book563 = {
     ] },
     { title: "General facilities", items: [
       "Security system with controlled access across the whole project",
-      "Guard booth with controlled gate",
       "Covered parking with each residence, plus visitor parking",
       "External hard and soft landscaping",
     ] },
