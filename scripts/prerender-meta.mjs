@@ -25,7 +25,7 @@ const dist = path.join(root, "dist");
 
 // Imported from the app so the copy can never drift between the baked HTML
 // and what the client sets on navigation.
-const { PAGES, PROJECT_LD, SITE } = await import(path.join(root, "src/lib/seo.js"));
+const { PAGES, SITE } = await import(path.join(root, "src/lib/seo.js"));
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -95,14 +95,10 @@ const index = await readFile(path.join(dist, "index.html"), "utf8");
 // The homepage: rewrite in place.
 await writeFile(path.join(dist, "index.html"), applyMeta(index, PAGES.home), "utf8");
 
-// The development: its own file, with the listing structured data attached.
-await writeFile(
-  path.join(dist, "daher-el-souane-563.html"),
-  applyMeta(index, PAGES.project, PROJECT_LD),
-  "utf8",
-);
+// The development is its own static page, public/daher-el-souane-563.html (the scroll film,
+// 15 Dec 2026), copied into dist by Vite with its own head. Nothing to bake here.
 
-console.log("  meta   index.html + daher-el-souane-563.html");
+console.log("  meta   index.html");
 
 // The sitemap, re-stamped with the build date: <lastmod> is what tells
 // Google a page changed and is worth recrawling — without it, a stale

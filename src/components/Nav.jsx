@@ -63,14 +63,14 @@ export default function Nav() {
             <span aria-hidden className="pr-2 font-sans text-[0.5rem] font-bold uppercase tracking-wideish text-pmcc">
               Now selling
             </span>
-            <Link
-              to="/daher-el-souane-563"
+            <a
+              href="/daher-el-souane-563"
               className={`type-eyebrow inline-flex items-center px-2 pb-1 text-bone transition-opacity hover:opacity-70 ${
                 onProject ? "underline underline-offset-4" : ""
               }`}
             >
               Daher el Souane 563
-            </Link>
+            </a>
           </span>
           <a
             href={`https://wa.me/${company.whatsapp}`}

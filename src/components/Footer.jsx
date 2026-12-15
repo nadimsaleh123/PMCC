@@ -52,9 +52,9 @@ export default function Footer() {
           </div>
           <div className="flex flex-col gap-2 sm:items-end">
             <Link to="/" className="transition-colors hover:text-bone">PMCC</Link>
-            <Link to="/daher-el-souane-563" className="transition-colors hover:text-bone">
+            <a href="/daher-el-souane-563" className="transition-colors hover:text-bone">
               Daher el Souane 563
-            </Link>
+            </a>
             <p className="mt-4">© {year} PMCC S.A.R.L. · Since {company.since}</p>
           </div>
         </div>

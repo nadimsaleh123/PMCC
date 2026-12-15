@@ -38,12 +38,12 @@ export default function NotFound() {
         >
           PMCC home →
         </Link>
-        <Link
-          to="/daher-el-souane-563"
+        <a
+          href="/daher-el-souane-563"
           className="inline-flex items-center gap-3 border border-seam px-7 py-4 font-sans text-sm text-bone transition-colors hover:border-stone"
         >
           {project.name}
-        </Link>
+        </a>
       </Fade>
     </section>
   );

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daher el Souane 563 · Four homes above the valley · PMCC</title>
+<meta name="description" content="Four homes, one full floor each, 900 m up among the pines and 25 minutes from Beirut. Built by PMCC.">
+<meta property="og:title" content="Daher el Souane 563 · Four homes above the valley">
+<meta property="og:description" content="One full floor each, 900 m up among the pines, 25 minutes from Beirut. Built by PMCC.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pmcclb.com/daher-el-souane-563">
+<meta property="og:url" content="https://pmcclb.com/daher-el-souane-563">
+<meta property="og:site_name" content="PMCC">
+<meta property="og:image" content="https://pmcclb.com/film/og.jpg">
+<link rel="icon" href="/im/favicon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101812">
+<link rel="stylesheet" href="film/fonts.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="film/fonts.css"></noscript>
+<style>
+:root{
+  --paper:#F8F4EC;--sand:#E4D8C4;--pine:#24382C;--night:#101812;--terra:#A24F2D;--terra-2:#C46A43;
+  --ink:#1B1915;--muted:#5A5348;--rule:#D8CCB8;--on:#F4EEE3;--on-2:#C3CCBF;
+  --serif:"Cormorant Garamond",Garamond,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:Inter,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--terra-2);outline-offset:3px}
+a{color:inherit}
+button{font:inherit}
+
+/* Top bar */
+#top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
+  color:var(--on);pointer-events:none;transition:background .3s}
+#top > *{pointer-events:auto}
+#top.solid{background:var(--night)}
+#top img{width:34px;height:34px;border-radius:3px;background:var(--paper);padding:3px;display:block}
+.pill{border:1px solid rgba(244,238,227,.5);background:rgba(10,16,12,.3);color:var(--on);border-radius:99px;min-height:40px;padding:0 16px;
+  font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pill svg{width:16px;height:16px}
+
+/* The film */
+#film{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+#vid,#vhi,#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#vhi{opacity:0}#vhi.on{opacity:1}
+#still{z-index:1}
+#still{transition:opacity .5s}
+#still.off{opacity:0}
+.nojs{position:absolute;left:16px;right:16px;top:76px;z-index:3;margin:0;padding:10px 14px;border-radius:10px;background:rgba(8,12,10,.72);color:#fff;font-size:15px;line-height:1.4}
+#shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(8,12,10,.45),rgba(8,12,10,0) 22%,rgba(8,12,10,0) 45%,rgba(8,12,10,.85))}
+.line{position:absolute;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2;padding:0 max(22px,6vw);color:#fff;
+  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.line.on{opacity:1;transform:none}
+.line .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#F3D9C6;margin:0 0 10px}
+.line h1,.line h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,6.4vw,84px);line-height:1;margin:0;max-width:12em;text-wrap:balance}
+.line p{font-size:clamp(15px,1.6vw,19px);line-height:1.45;margin:12px 0 0;max-width:26em;color:rgba(255,255,255,.92)}
+#end.on{pointer-events:auto}
+#end .btn{margin-top:20px}
+#tag{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;
+  font-size:11px;letter-spacing:.06em;color:#fff;background:rgba(10,16,12,.5);border-radius:99px;padding:6px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hint{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;color:#fff;font-size:12px;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:opacity .4s}
+#hint i{display:block;width:1px;height:26px;background:#fff;animation:pulse 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes pulse{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:var(--terra-2);z-index:4;width:0}
+@media (max-height:520px){ .line{bottom:calc(64px + env(safe-area-inset-bottom))} .line h1,.line h2{font-size:clamp(28px,5vw,44px)} .line p{display:none} }
+@media (prefers-reduced-motion:reduce){ .line{transition:none} #hint i{animation:none} }
+
+/* After the film */
+main{background:var(--paper);position:relative;z-index:5}
+.sec{padding:clamp(64px,10vw,128px) max(22px,6vw);max-width:1160px;margin:0 auto}
+.lab{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:0 0 12px}
+.h{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,60px);line-height:1.02;margin:0 0 14px;max-width:15em;text-wrap:balance}
+.p{color:var(--muted);font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:34em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:99px;border:1px solid var(--pine);
+  background:var(--pine);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.wa{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.ghost{background:transparent;color:var(--pine)}
+.btn svg{width:18px;height:18px}
+
+/* Before and after */
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--sand);margin-top:28px;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar2{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none;z-index:2}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--pine);
+  display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;z-index:3}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.ba .t{position:absolute;bottom:12px;font-size:12px;font-weight:600;background:rgba(27,25,21,.62);color:#fff;padding:5px 10px;border-radius:99px;z-index:2}
+.ba .t.l{left:12px}.ba .t.r{right:12px}
+
+/* The four homes */
+.homes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.home{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.home .plan{display:block;width:100%;border:0;padding:14px;background:#fff;cursor:zoom-in;border-bottom:1px solid var(--rule)}
+.home .plan img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.home .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.home .fl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.home h3{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1;margin:0}
+.home .one{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.stats div{background:var(--paper);border-radius:4px;padding:10px}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:12px;color:var(--muted)}
+.home .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.home .acts .btn{flex:1 1 140px;min-height:46px;font-size:14px}
+
+/* Visit */
+.visit{background:var(--pine);color:var(--on)}
+.visit .lab{color:#E7B596}
+.visit .p{color:var(--on-2)}
+.visit .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.visit .btn.ghost{color:var(--on);border-color:rgba(244,238,227,.5)}
+.note{font-size:13px;color:var(--muted);line-height:1.55;max-width:46em;margin:0}
+footer{background:var(--night);color:var(--on-2);font-size:13px;padding:24px max(22px,6vw) calc(24px + env(safe-area-inset-bottom))}
+
+/* Layers */
+.layer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column}
+.layer.on{display:flex}
+.layer .lb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:15px}
+.layer iframe{flex:1;border:0;width:100%}
+.layer .zimg{flex:1;overflow:auto;background:#fff}
+.layer .zimg img{display:block;width:max(100%,900px);height:auto}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:scale(.8);pointer-events:none;transition:.25s}
+#fab.on{opacity:1;transform:none;pointer-events:auto}
+#fab svg{width:28px;height:28px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--ink);color:#fff;
+  font-size:14px;padding:10px 16px;border-radius:99px;transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){ .homes{grid-template-columns:1fr} .home .plan{padding:10px} .home .plan img{aspect-ratio:auto;height:200px;object-fit:contain} .home .b{padding:14px 16px 16px;gap:8px} }
+</style>
+<noscript><style>[data-share],[data-3d],#hint,#tag,#fab,.js,.ba input,.ba .knob,.ba .bar2,.ba .t.l{display:none!important}.ba .after{clip-path:none!important}</style></noscript>
+<script>
+(function(){
+  var GA = "G-3JSXJJ0Y35", PX = "1373538834137149";
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", GA);
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PX); fbq("track", "PageView");
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-wa]"); if (!a) return;
+    gtag("event", "whatsapp_click", {location: "daher-el-souane-563"}); fbq("track", "Contact");
+  }, true);
+})();
+</script>
+</head>
+<body>
+
+<header id="top">
+  <a href="#film" aria-label="PMCC, back to the start"><img src="film/pics/logo.webp" alt="PMCC"></a>
+  <button class="pill" type="button" data-share>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>Share
+  </button>
+</header>
+
+<div id="film">
+  <div id="stage">
+    <img id="still" src="film/v3-first.jpg" alt="Drone photo of the site today">
+    <video id="vid" muted playsinline preload="auto" disablepictureinpicture aria-label="A film that moves as you scroll: the site today, the building finished, then inside to the terrace"></video>
+    <video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+    <div id="shade"></div>
+    <noscript><p class="nojs">To play the film, open this file in Chrome or Safari, or ask PMCC for the link.</p></noscript>
+    <div class="line on" data-a="1" data-b="24">
+      <p class="k">PMCC · Daher el Souane · 900 m up</p>
+      <h1>Four homes above the valley</h1>
+      <p>The site today. Ready summer 2027.<span class="js"> Scroll to see it finished.</span></p>
+    </div>
+    <div class="line" data-a="122" data-b="172"><p class="k">Summer 2027 · artist's impression</p><h2>Natural stone, glass, gardens and terraces</h2></div>
+    <div class="line" data-a="192" data-b="372"><p class="k">The four homes</p><h2>One full floor each. Nobody beside you.</h2></div>
+    <div class="line" data-a="460" data-b="504"><p class="k">Inside · artist's impression</p><h2>Step inside</h2></div>
+    <div class="line" data-a="512" data-b="568"><p class="k">The reception</p><h2>The reception turns to the view</h2></div>
+    <div class="line" id="end" data-a="584" data-b="9999">
+      <p class="k">Summer 2027 · four homes</p><h2>One of them could be yours</h2>
+      <a class="btn wa" data-wa="Hello PMCC, I watched the Daher el Souane 563 film. I would like to know more about the four homes." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20I%20watched%20the%20Daher%20el%20Souane%20563%20film.%20I%20would%20like%20to%20know%20more%20about%20the%20four%20homes.">Ask PMCC on WhatsApp</a>
+    </div>
+    <div id="hint"><i></i>Scroll</div>
+    <span id="tag">Real photo of the site, today</span>
+    <div id="bar"></div>
+  </div>
+</div>
+
+<main>
+  <section class="sec">
+    <p class="lab">Today and summer 2027</p>
+    <h2 class="h">Drag to see it finished</h2>
+    <div class="ba" style="--x:50%">
+      <img src="film/pics/site-progress-1280.webp" alt="Drone photo of the site today, the concrete frame standing among the pines">
+      <img class="after" src="film/pics/site-finished-1280.webp" alt="Render of the finished building from above, among the pines">
+      <span class="bar2"></span><span class="knob" aria-hidden="true">⇄</span>
+      <span class="t l">Photo, today</span><span class="t r">Render, 2027</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag between the photo of the site today and the render of the finished building">
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="homes">
+    <p class="lab">The four homes</p>
+    <h2 class="h">Pick your floor</h2>
+    <p class="p">Tap a plan to enlarge it, or take the 3D tour (needs internet).</p>
+    <div class="homes" id="list">
+      <article class="home"><button class="plan" type="button" data-zoom="roof" aria-label="Enlarge the plan of The Roof Residence"><img loading="lazy" src="film/pics/plan-roof.webp" alt="Floor plan of The Roof Residence"></button><div class="b"><span class="fl">Top floor</span><h3>The Roof Residence</h3><p class="one">Glazed gable ceilings and two terraces. Nobody above you.</p><div class="stats"><div><b>340 m²</b><span>area, terraces included</span></div><div><b>41 m²</b><span>terraces</span></div><div><b>3</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="roof">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The Roof Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20Roof%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
+      <article class="home"><button class="plan" type="button" data-zoom="first" aria-label="Enlarge the plan of The First-Floor Residence"><img loading="lazy" src="film/pics/plan-first.webp" alt="Floor plan of The First-Floor Residence"></button><div class="b"><span class="fl">First floor</span><h3>The First-Floor Residence</h3><p class="one">Longer views over the pines, glass on two sides, no garden to look after.</p><div class="stats"><div><b>342 m²</b><span>area</span></div><div><b>None</b><span>garden</span></div><div><b>4</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="first">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The First-Floor Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20First-Floor%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
+      <article class="home"><button class="plan" type="button" data-zoom="ground" aria-label="Enlarge the plan of The Ground Residence"><img loading="lazy" src="film/pics/plan-ground.webp" alt="Floor plan of The Ground Residence"></button><div class="b"><span class="fl">Ground floor</span><h3>The Ground Residence</h3><p class="one">Its own garden, level with the reception.</p><div class="stats"><div><b>347 m²</b><span>area</span></div><div><b>145 m²</b><span>garden</span></div><div><b>4</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="ground">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The Ground Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20Ground%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
+      <article class="home"><button class="plan" type="button" data-zoom="garden" aria-label="Enlarge the plan of The Garden Residence"><img loading="lazy" src="film/pics/plan-basement1.webp" alt="Floor plan of The Garden Residence"></button><div class="b"><span class="fl">Garden level</span><h3>The Garden Residence</h3><p class="one">The largest garden in the building, plus a gym and playroom.</p><div class="stats"><div><b>386 m²</b><span>area</span></div><div><b>315 m²</b><span>garden</span></div><div><b>6</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="garden">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The Garden Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20Garden%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
+    </div>
+  </section>
+
+  <section class="visit">
+    <div class="sec">
+      <p class="lab">Visit</p>
+      <h2 class="h">See it for yourself</h2>
+      <p class="p">Message PMCC on WhatsApp to book a visit or ask for prices and payment terms.</p>
+      <div class="row">
+        <a class="btn wa" data-wa="Hello PMCC, I would like to book a visit to Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20I%20would%20like%20to%20book%20a%20visit%20to%20Daher%20el%20Souane%20563.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Book a visit</a>
+        <button class="btn ghost" type="button" data-share>Share this page</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:36px;padding-bottom:36px">
+    <p class="note">About the pictures: the first scene is a real drone photo of the site. The rest of the film, the renders and the rooms are artist's impressions of the finished homes, not the delivered fit-out. The floor plans above are the reference.</p>
+  </section>
+</main>
+
+<footer>Built by PMCC · Daher el Souane 563, Lebanon</footer>
+<a id="fab" data-wa="Hello PMCC, I am interested in Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20I%20am%20interested%20in%20Daher%20el%20Souane%20563." aria-label="Ask PMCC on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="layer" id="l3d" role="dialog" aria-modal="true" aria-label="3D walk-through"><div class="lb"><span id="l3d-t"></span><button class="pill" type="button" data-close>Close</button></div></div>
+<div class="layer" id="lzoom" role="dialog" aria-modal="true" aria-label="Floor plan"><div class="lb"><span id="lzoom-t"></span><button class="pill" type="button" data-close>Close</button></div><div class="zimg"><img alt=""></div></div>
+
+<script>
+(function(){
+"use strict";
+// the one-file version keeps its own text, so Share can send the file itself
+var SELF = window.PACK ? "<!doctype html>\n" + document.documentElement.outerHTML : null;
+document.querySelectorAll("script[data-k]").forEach(function(x){ x.textContent = ""; });
+var WA = "9613616222";
+var REF = (new URLSearchParams(location.search).get("ref") || "").replace(/[^\w .-]/g, "").slice(0, 40);
+function wa(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text + (REF ? " (via " + REF + ")" : "")); }
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* The four homes, from the booklet */
+var HOMES = [
+  {id:"roof", fl:"Top floor", name:"The Roof Residence", plan:"plan-roof.webp", one:"Glazed gable ceilings and two terraces. Nobody above you.",
+   st:[["340 m²","area, terraces included"],["41 m²","terraces"],["3","parking spaces"]]},
+  {id:"first", fl:"First floor", name:"The First-Floor Residence", plan:"plan-first.webp", one:"Longer views over the pines, glass on two sides, no garden to look after.",
+   st:[["342 m²","area"],["None","garden"],["4","parking spaces"]]},
+  {id:"ground", fl:"Ground floor", name:"The Ground Residence", plan:"plan-ground.webp", one:"Its own garden, level with the reception.",
+   st:[["347 m²","area"],["145 m²","garden"],["4","parking spaces"]]},
+  {id:"garden", fl:"Garden level", name:"The Garden Residence", plan:"plan-basement1.webp", one:"The largest garden in the building, plus a gym and playroom.",
+   st:[["386 m²","area"],["315 m²","garden"],["6","parking spaces"]]}
+];
+
+document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = wa(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; });
+function byId(id){ for (var k = 0; k < HOMES.length; k++) if (HOMES[k].id === id) return HOMES[k]; }
+
+/* Before and after */
+document.querySelectorAll(".ba").forEach(function(b){ var r = b.querySelector("input"); r.addEventListener("input", function(){ b.style.setProperty("--x", r.value + "%"); }); });
+
+/* Layers: 3D and plan */
+var HAS_GL = (function(){ try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } })();
+var l3d = document.getElementById("l3d"), lz = document.getElementById("lzoom");
+function closeAll(){ [l3d, lz].forEach(function(L){ L.classList.remove("on"); }); var fr = l3d.querySelector("iframe"); if (fr) fr.remove(); document.body.style.overflow = ""; }
+document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeAll); });
+addEventListener("keydown", function(e){ if (e.key === "Escape") closeAll(); });
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-3d]");
+  if (b) {
+    var h = byId(b.getAttribute("data-3d"));
+    if (!HAS_GL) { say("This phone cannot show 3D. Tap the plan instead."); return; }
+    document.getElementById("l3d-t").textContent = h.name + " in 3D";
+    var fr = document.createElement("iframe"); fr.title = "3D walk-through of " + h.name; fr.setAttribute("allow", "fullscreen");
+    fr.src = "film/3d.html#floor=" + h.id + "&embed=1&tour=1"; l3d.appendChild(fr);
+    l3d.classList.add("on"); document.body.style.overflow = "hidden"; return;
+  }
+  var z = e.target.closest && e.target.closest("[data-zoom]");
+  if (z) {
+    var g = byId(z.getAttribute("data-zoom"));
+    document.getElementById("lzoom-t").textContent = "Plan of " + g.name;
+    var im = lz.querySelector("img"); im.src = document.querySelector('[data-zoom="' + g.id + '"] img').getAttribute("src"); im.alt = "Floor plan of " + g.name;
+    lz.classList.add("on"); document.body.style.overflow = "hidden";
+  }
+});
+
+/* Share: sends the page itself as an HTML file (to WhatsApp, Gmail, Drive...), not a link.
+   In the one-file version the file is this page; on the server it is the one-file version, fetched first. */
+var toast = document.getElementById("toast"), tt;
+function say(t, keep){ toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); if (!keep) tt = setTimeout(function(){ toast.classList.remove("on"); }, 2600); }
+var FILE_NAME = "Daher el Souane 563.html", SHARE_TEXT = "Daher el Souane 563: four homes above the valley, 900 m up and 25 minutes from Beirut. Built by PMCC. Open the file to scroll through the film.";
+var ready = SELF ? new File([SELF], FILE_NAME, {type: "text/html"}) : null, fetching = false;
+function sendFile(f){
+  if (navigator.canShare && navigator.canShare({files: [f]})) {
+    navigator.share({files: [f], title: "Daher el Souane 563", text: SHARE_TEXT}).catch(function(e){ if (e && e.name !== "AbortError") save(f); });
+  } else save(f);
+}
+// on pmcclb.com, Share sends the link: it opens on every phone, with the film playing
+var WEB = /(^|\.)pmcclb\.com$/.test(location.hostname);
+function shareLink(){
+  var url = location.origin + location.pathname, text = "Daher el Souane 563: four homes above the valley, 900 m up and 25 minutes from Beirut. Built by PMCC.";
+  if (navigator.share) { navigator.share({title: "Daher el Souane 563", text: text, url: url}).catch(function(){}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ say("Link copied. Paste it in WhatsApp."); }, function(){ say(url, true); });
+  else say(url, true);
+}
+function save(f){   // no share sheet for files here: download it instead
+  var a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = FILE_NAME; document.body.appendChild(a); a.click(); a.remove();
+  say("The file is in your downloads. Send it from there.");
+}
+document.querySelectorAll("[data-share]").forEach(function(b){
+  b.addEventListener("click", function(){
+    if (WEB) { shareLink(); return; }
+    if (ready) { sendFile(ready); return; }
+    if (fetching) return; fetching = true; say("Preparing the file to share…", true);
+    fetch("daher-el-souane-563.html").then(function(r){
+      if (!r.ok || !r.body) throw 0;
+      var total = +r.headers.get("Content-Length") || 0, got = 0, parts = [], rd = r.body.getReader();
+      function step(){ return rd.read().then(function(x){
+        if (x.done) return new Blob(parts, {type: "text/html"});
+        parts.push(x.value); got += x.value.length; if (total) say("Preparing the file to share… " + Math.round(got / total * 100) + "%", true);
+        return step(); }); }
+      return step();
+    }).then(function(blob){
+      ready = new File([blob], FILE_NAME, {type: "text/html"}); fetching = false;
+      say("Ready. Tap Share again to send the file.");
+    }).catch(function(){ fetching = false; say("Could not prepare the file. Try again."); });
+  });
+});
+
+/* The film: the scroll drives it, it never plays by itself.
+   Scrolling down PLAYS the film forward (faster when you scroll faster) and it stops where you stop.
+   Scrolling up plays a reversed copy of the film. Playing, not jumping, keeps the full picture quality of the clips.
+   Captions and labels follow the picture on screen. */
+var N = 660, FPS = 24, D = N / FPS;
+var HOLDS = {1: 36, 142: 30, 488: 16, 660: 40};          // extra scroll, in frames, where the film rests
+var LABELS = [[1, "Real photo of the site, today"], [36, ""]];
+var FIRST = document.getElementById("still").getAttribute("src");
+var STILLS = [[1, "", "Real photo of the site, today"], [36, document.querySelector(".ba .after").getAttribute("src"), ""], [440, "film/still-inside.jpg", ""], [580, "film/pics/view-ridge-2444.webp", "Real photo of the view from the site"]];
+var film = document.getElementById("film"), fwd = document.getElementById("vid"), rev = document.getElementById("vhi"), still = document.getElementById("still");
+var bar = document.getElementById("bar"), hint = document.getElementById("hint"), tag = document.getElementById("tag"), fab = document.getElementById("fab");
+var visit = document.querySelector(".visit"), topbar = document.getElementById("top"), lines = [].slice.call(document.querySelectorAll(".line"));
+// Upright screens get a tall cut that fills the screen; sideways screens get the full frame
+function pick(){
+  if (innerHeight > innerWidth * 1.15) return {k: "tall", f: "film/p-wide.mp4", r: "film/p-wide-rev.mp4", first: FIRST};
+  return {k: "wide", f: "film/p-wide.mp4", r: "film/p-wide-rev.mp4", first: FIRST};
+}
+var SET = pick();
+STILLS[0][1] = SET.first;
+
+var KEYS = [], units = 0;
+for (var f = 1; f <= N; f++) { if (HOLDS[f]) { KEYS.push([units, f]); units += HOLDS[f]; KEYS.push([units, f]); } if (f < N) units += 1; }
+KEYS.push([units, N]);
+function frameAt(u){
+  if (u <= 0) return 1; if (u >= units) return N;
+  var a0 = 0, b0 = KEYS.length - 1;
+  while (b0 - a0 > 1) { var m = (a0 + b0) >> 1; if (KEYS[m][0] <= u) a0 = m; else b0 = m; }
+  var a = KEYS[a0], b = KEYS[b0]; if (b[0] === a[0]) return a[1];
+  return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]);
+}
+function layout(){ film.style.height = Math.round(units * (innerWidth < 820 ? 4 : 5) + innerHeight) + "px"; }
+
+var mode = "f", fwdReady = false, revReady = false, revAsked = false, canPlay = true, failed = false, everShown = false;
+var target = 1, disp = 1, firstMove = 0, lastTarget = 1;
+function tNow(){ return mode === "f" ? fwd.currentTime : D - rev.currentTime; }
+function play(v, rate){
+  if (Math.abs(v.playbackRate - rate) > .12) v.playbackRate = rate;
+  if (v.paused && canPlay) { var p = v.play(); if (p && p.catch) p.catch(function(){ canPlay = false; }); }
+}
+function stop(){ if (!fwd.paused) fwd.pause(); if (!rev.paused) rev.pause(); }
+fwd.addEventListener("loadeddata", function(){ fwdReady = true; everShown = true; still.classList.add("off"); });
+fwd.addEventListener("seeked", function(){ if (mode === "f") rev.classList.remove("on"); });
+rev.addEventListener("seeked", function(){ if (mode === "r") rev.classList.add("on"); });
+rev.addEventListener("loadeddata", function(){ revReady = true; });
+fwd.addEventListener("error", function(){ if (fwd.getAttribute("src")) failed = true; });
+// the reversed copy downloads once the forward film has fully arrived, so they never fight over the connection
+function getRev(){ if (revAsked) return; revAsked = true; rev.src = SET.r; rev.load(); }
+fwd.addEventListener("progress", function(){ try { var b = fwd.buffered; if (fwd.duration && b.length && b.end(b.length - 1) >= fwd.duration - .3) getRev(); } catch (e) {} });
+function start(){
+  mode = "f"; fwdReady = revReady = revAsked = false; rev.classList.remove("on"); rev.removeAttribute("src"); rev.load();
+  still.src = SET.first; still.classList.remove("off"); fwd.src = SET.f; fwd.load();
+  setTimeout(getRev, 30000);
+}
+// a touch lets phones that block silent playback start the film
+["touchend", "pointerdown", "wheel", "keydown"].forEach(function(ev){ addEventListener(ev, function(){ if (!canPlay) { canPlay = true; } }, {passive: true}); });
+
+function drive(){
+  if (!fwdReady) return;
+  var T = Math.min(D - .02, Math.max(0, (target - 1) / FPS)), t = tNow(), gap = T - t;
+  if (!canPlay) { stop(); if (mode === "r") { mode = "f"; fwd.currentTime = t; } if (!fwd.seeking && Math.abs(fwd.currentTime - T) > .5 / FPS) fwd.currentTime = T; return; }
+  if (gap > .03) {                                         // forward: play the film
+    if (mode === "r") { rev.pause(); mode = "f"; fwd.currentTime = t; }
+    if (gap > 8) { fwd.currentTime = T - .3; return; }     // a long jump (a link or a fling): go there, then play the last bit
+    if (!fwd.seeking) play(fwd, Math.min(4, Math.max(.6, gap * 1.6)));
+  } else if (gap < -.1) {                                  // back: play the reversed copy
+    if (revReady && gap > -8) {
+      if (mode === "f") { fwd.pause(); mode = "r"; rev.currentTime = D - t; }
+      if (!rev.seeking) play(rev, Math.min(4, Math.max(.6, -gap * 1.6)));
+    } else { stop(); if (mode === "r") { mode = "f"; } if (!fwd.seeking) fwd.currentTime = T; }
+  } else stop();
+}
+function readScroll(){
+  var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight;
+  var t = Math.min(1, Math.max(0, -r.top / span));
+  target = frameAt(t * units);
+  bar.style.width = (t * 100) + "%";
+  hint.style.opacity = t > .01 ? 0 : 1;
+  topbar.classList.toggle("solid", r.bottom < 80);
+  fab.classList.toggle("on", r.bottom < innerHeight * .6 && visit.getBoundingClientRect().top > innerHeight * .8);
+}
+// Upright screens: the full film, framed tall, and the frame pans to keep the building in view
+function cropX(n){ return n < 142 ? 470 - 20 * n / 142 : n < 250 ? 450 - 60 * (n - 142) / 108 : n < 330 ? 390 + 90 * (n - 250) / 80 : n < 560 ? 480 : Math.min(600, 480 + 120 * (n - 560) / 80); }
+function pan(){
+  var pos = "50% 50%";
+  if (SET.k === "tall" && !failed) {
+    var vis = 1244 * innerWidth / innerHeight, left = cropX(Math.max(0, disp - 1)) + 350 - vis / 2;
+    pos = Math.max(0, Math.min(100, left / Math.max(1, 1660 - vis) * 100)).toFixed(2) + "% 50%";
+  }
+  if (fwd.style.objectPosition !== pos) { fwd.style.objectPosition = rev.style.objectPosition = pos; if (!failed) still.style.objectPosition = pos; }
+}
+var lastFi = -1, lastStill = "";
+function loop(now){
+  readScroll();
+  if (Math.abs(target - lastTarget) > 1) { lastTarget = target; if (!firstMove) firstMove = now; }
+  if (!failed && !everShown && firstMove && now - firstMove > 6000) failed = true;   // the video never came: tell the story with stills
+  if (!failed) { drive(); disp = Math.max(1, Math.min(N, Math.round(tNow() * FPS) + 1)); }
+  var fi = failed ? Math.round(target) : disp, st = null;
+  if (failed) { STILLS.forEach(function(x){ if (fi >= x[0]) st = x; }); if (st[1] !== lastStill) { lastStill = st[1]; still.src = st[1]; still.classList.remove("off"); } }
+  if (fi !== lastFi) {
+    lastFi = fi; pan();
+    lines.forEach(function(l){ l.classList.toggle("on", fi >= +l.dataset.a && fi <= +l.dataset.b); });
+    var lab = LABELS[0][1]; LABELS.forEach(function(x){ if (fi >= x[0]) lab = x[1]; }); if (failed) lab = st[2]; if (tag.textContent !== lab) { tag.textContent = lab; tag.style.display = lab ? "" : "none"; }
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener("resize", function(){ layout(); var n = pick(); if (n.f !== SET.f) { SET = n; STILLS[0][1] = SET.first; start(); } else SET = n; pan(); });
+layout(); start(); requestAnimationFrame(loop);
+window.__film = {state: function(){ return {target: +target.toFixed(2), disp: disp, mode: mode, playing: !(fwd.paused && rev.paused), rate: (mode === "f" ? fwd : rev).playbackRate, revReady: revReady, failed: failed, canPlay: canPlay, units: units}; }};
+})();
+</script>
+</body>
+</html>
