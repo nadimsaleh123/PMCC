@@ -7,7 +7,6 @@ import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Project from "./pages/Project";
 import NotFound from "./pages/NotFound";
 import { trackPageView } from "./lib/analytics";
 
@@ -48,7 +47,6 @@ export default function App() {
       <main id="content" className={loaded ? "" : "invisible"}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/daher-el-souane-563" element={<Project />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

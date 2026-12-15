@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { applySeo } from "../lib/seo";
 import { gsap, reducedMotion } from "../lib/motion";
 import { Lines, Fade } from "../components/reveal";
@@ -197,8 +196,8 @@ function DevelopmentPromo() {
     <section className="bg-ink px-5 pb-24 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <Fade>
-          <Link
-            to="/daher-el-souane-563"
+          <a
+            href="/daher-el-souane-563"
             data-cursor="view"
             className="group flex flex-col justify-between gap-6 bg-pmcc p-8 transition-transform duration-500 ease-out-expo hover:scale-[1.01] sm:flex-row sm:items-center sm:p-10"
           >
@@ -215,7 +214,7 @@ function DevelopmentPromo() {
             >
               →
             </span>
-          </Link>
+          </a>
         </Fade>
       </div>
     </section>
