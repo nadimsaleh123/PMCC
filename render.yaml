@@ -34,9 +34,11 @@ services:
       - type: rewrite
         source: /app/*
         destination: /app/index.html
+      # Every other unknown path goes to the React shell, which shows the
+      # NotFound page. "/" itself is the static home page, dist/index.html.
       - type: rewrite
         source: /*
-        destination: /index.html
+        destination: /shell.html
 
     headers:
       # Vite fingerprints every asset filename, so a cached copy can never be

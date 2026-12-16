@@ -90,15 +90,23 @@ function applyMeta(html, page, extraLd) {
   return out;
 }
 
+import { rename } from "node:fs/promises";
+
 const index = await readFile(path.join(dist, "index.html"), "utf8");
 
-// The homepage: rewrite in place.
-await writeFile(path.join(dist, "index.html"), applyMeta(index, PAGES.home), "utf8");
+// The React app now only answers unknown links (its NotFound page), from
+// shell.html; render.yaml's catch-all points there. It keeps the home meta so
+// a mistyped link still previews as PMCC.
+await writeFile(path.join(dist, "shell.html"), applyMeta(index, PAGES.home), "utf8");
+
+// The homepage is the plain static page, public/home-page.html (16 Dec 2026):
+// no JavaScript needed to show it, its own head already baked in.
+await rename(path.join(dist, "home-page.html"), path.join(dist, "index.html"));
 
 // The development is its own static page, public/daher-el-souane-563.html (the scroll film,
 // 15 Dec 2026), copied into dist by Vite with its own head. Nothing to bake here.
 
-console.log("  meta   index.html");
+console.log("  meta   shell.html; home page is home-page.html");
 
 // The sitemap, re-stamped with the build date: <lastmod> is what tells
 // Google a page changed and is worth recrawling — without it, a stale
