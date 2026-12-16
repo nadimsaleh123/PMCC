@@ -163,10 +163,10 @@ footer{background:var(--night);color:var(--on-2);font-size:13px;padding:24px max
 <div id="film">
   <div id="stage">
     <img id="still" src="film/v3-first.jpg" alt="Drone photo of the site today">
-    <video id="vid" muted playsinline preload="auto" disablepictureinpicture aria-label="A film that moves as you scroll: the site today, the building finished, then inside to the terrace"></video>
+    <video id="vid" muted playsinline preload="auto" disablepictureinpicture aria-label="The project as you scroll: the site today, the building finished, then inside to the terrace"></video>
     <video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
     <div id="shade"></div>
-    <noscript><p class="nojs">To play the film, open this file in Chrome or Safari, or ask PMCC for the link.</p></noscript>
+    <noscript><p class="nojs">To see the project, open this file in Chrome or Safari, or ask PMCC for the link.</p></noscript>
     <div class="line on" data-a="1" data-b="24">
       <p class="k">PMCC · Daher el Souane · 900 m up</p>
       <h1>Four homes above the valley</h1>
@@ -226,7 +226,7 @@ footer{background:var(--night);color:var(--on-2);font-size:13px;padding:24px max
   </section>
 
   <section class="sec" style="padding-top:36px;padding-bottom:36px">
-    <p class="note">About the pictures: the first scene is a real drone photo of the site. The rest of the film, the renders and the rooms show the homes as designed, not the delivered fit-out. The floor plans above are the reference.</p>
+    <p class="note">About the pictures: the first scene is a real drone photo of the site. The scenes after it, the renders and the rooms show the homes as designed, not the delivered fit-out. The floor plans above are the reference.</p>
   </section>
 </main>
 
@@ -294,7 +294,7 @@ document.addEventListener("click", function(e){
    In the one-file version the file is this page; on the server it is the one-file version, fetched first. */
 var toast = document.getElementById("toast"), tt;
 function say(t, keep){ toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); if (!keep) tt = setTimeout(function(){ toast.classList.remove("on"); }, 2600); }
-var FILE_NAME = "Daher el Souane 563.html", SHARE_TEXT = "Daher el Souane 563: four homes above the valley, 900 m up and 25 minutes from Beirut. Built by PMCC. Open the file to scroll through the film.";
+var FILE_NAME = "Daher el Souane 563.html", SHARE_TEXT = "Daher el Souane 563: four homes above the valley, 900 m up and 25 minutes from Beirut. Built by PMCC. Open the file to scroll through the project.";
 var ready = SELF ? new File([SELF], FILE_NAME, {type: "text/html"}) : null, fetching = false;
 function sendFile(f){
   if (navigator.canShare && navigator.canShare({files: [f]})) {
