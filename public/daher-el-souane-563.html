@@ -347,6 +347,8 @@ var bar = document.getElementById("bar"), hint = document.getElementById("hint")
 var visit = document.querySelector(".visit"), topbar = document.getElementById("top"), lines = [].slice.call(document.querySelectorAll(".line"));
 // Upright screens get a tall cut that fills the screen; sideways screens get the full frame
 function pick(){
+  if (Math.min(screen.width, screen.height) < 700 || (navigator.connection && navigator.connection.saveData))
+    return {k: innerHeight > innerWidth * 1.15 ? "tall" : "wide", f: "film/p-phone.mp4", r: "film/p-phone-rev.mp4", first: FIRST};
   if (innerHeight > innerWidth * 1.15) return {k: "tall", f: "film/p-wide.mp4", r: "film/p-wide-rev.mp4", first: FIRST};
   return {k: "wide", f: "film/p-wide.mp4", r: "film/p-wide-rev.mp4", first: FIRST};
 }
@@ -363,7 +365,8 @@ function frameAt(u){
   var a = KEYS[a0], b = KEYS[b0]; if (b[0] === a[0]) return a[1];
   return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]);
 }
-function layout(){ film.style.height = Math.round(units * (innerWidth < 820 ? 4 : 5) + innerHeight) + "px"; }
+var VW = innerWidth, VH = innerHeight;
+function layout(){ film.style.height = Math.round(units * (VW < 820 ? 4 : 5) + VH) + "px"; }
 
 var mode = "f", fwdReady = false, revReady = false, revAsked = false, canPlay = true, failed = false, everShown = false;
 var target = 1, disp = 1, firstMove = 0, lastTarget = 1;
@@ -384,7 +387,7 @@ fwd.addEventListener("progress", function(){ try { var b = fwd.buffered; if (fwd
 function start(){
   mode = "f"; fwdReady = revReady = revAsked = false; rev.classList.remove("on"); rev.removeAttribute("src"); rev.load();
   still.src = SET.first; still.classList.remove("off"); fwd.src = SET.f; fwd.load();
-  setTimeout(getRev, 30000);
+  setTimeout(getRev, 12000);
 }
 // a touch lets phones that block silent playback start the film
 ["touchend", "pointerdown", "wheel", "keydown"].forEach(function(ev){ addEventListener(ev, function(){ if (!canPlay) { canPlay = true; } }, {passive: true}); });
@@ -395,17 +398,18 @@ function drive(){
   if (!canPlay) { stop(); if (mode === "r") { mode = "f"; fwd.currentTime = t; } if (!fwd.seeking && Math.abs(fwd.currentTime - T) > .5 / FPS) fwd.currentTime = T; return; }
   if (gap > .03) {                                         // forward: play the film
     if (mode === "r") { rev.pause(); mode = "f"; fwd.currentTime = t; }
-    if (gap > 8) { fwd.currentTime = T - .3; return; }     // a long jump (a link or a fling): go there, then play the last bit
+    if (gap > 1.2) { if (!fwd.seeking) { fwd.pause(); fwd.currentTime = T - .15; } return; }   // far behind (a fast scroll or a fling): jump close, then play the last bit
     if (!fwd.seeking) play(fwd, Math.min(4, Math.max(.6, gap * 1.6)));
   } else if (gap < -.1) {                                  // back: play the reversed copy
-    if (revReady && gap > -8) {
+    if (revReady) {
       if (mode === "f") { fwd.pause(); mode = "r"; rev.currentTime = D - t; }
+      if (gap < -1.2) { if (!rev.seeking) { rev.pause(); rev.currentTime = Math.max(0, D - T - .15); } return; }
       if (!rev.seeking) play(rev, Math.min(4, Math.max(.6, -gap * 1.6)));
     } else { stop(); if (mode === "r") { mode = "f"; } if (!fwd.seeking) fwd.currentTime = T; }
   } else stop();
 }
 function readScroll(){
-  var r = film.getBoundingClientRect(), span = film.offsetHeight - innerHeight;
+  var r = film.getBoundingClientRect(), span = film.offsetHeight - VH;
   var t = Math.min(1, Math.max(0, -r.top / span));
   target = frameAt(t * units);
   bar.style.width = (t * 100) + "%";
@@ -438,7 +442,7 @@ function loop(now){
   }
   requestAnimationFrame(loop);
 }
-addEventListener("resize", function(){ layout(); var n = pick(); if (n.f !== SET.f) { SET = n; STILLS[0][1] = SET.first; start(); } else SET = n; pan(); });
+addEventListener("resize", function(){ if (innerWidth === VW && Math.abs(innerHeight - VH) < 160) return; VW = innerWidth; VH = innerHeight; layout(); var n = pick(); if (n.f !== SET.f) { SET = n; STILLS[0][1] = SET.first; start(); } else SET = n; pan(); });
 layout(); start(); requestAnimationFrame(loop);
 window.__film = {state: function(){ return {target: +target.toFixed(2), disp: disp, mode: mode, playing: !(fwd.paused && rev.paused), rate: (mode === "f" ? fwd : rev).playbackRate, revReady: revReady, failed: failed, canPlay: canPlay, units: units}; }};
 })();
