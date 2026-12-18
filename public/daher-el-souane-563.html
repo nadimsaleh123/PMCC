@@ -368,7 +368,7 @@ function frameAt(u){
 var VW = innerWidth, VH = innerHeight;
 function layout(){ film.style.height = Math.round(units * (VW < 820 ? 4 : 5) + VH) + "px"; }
 
-var mode = "f", fwdReady = false, revReady = false, revAsked = false, canPlay = true, failed = false, everShown = false, pics = true;
+var mode = "f", fwdReady = false, revReady = false, revAsked = false, canPlay = true, failed = false, everShown = false;
 var target = 1, disp = 1, firstMove = 0, lastTarget = 1;
 function tNow(){ return mode === "f" ? fwd.currentTime : D - rev.currentTime; }
 function play(v, rate){
@@ -376,13 +376,7 @@ function play(v, rate){
   if (v.paused && canPlay) { var p = v.play(); if (p && p.catch) p.catch(function(){ canPlay = false; }); }
 }
 function stop(){ if (!fwd.paused) fwd.pause(); if (!rev.paused) rev.pause(); }
-// the film arrived: it starts where the reader already is, then the photo fades out (17 Dec 2026: it used to appear at
-// its first frame and race to catch up; and if it came after the 6 s wait, the page kept the photos until a reload)
-function reveal(){ if (everShown) return; everShown = true; failed = false; lastStill = ""; still.classList.add("off"); }
-fwd.addEventListener("loadeddata", function(){
-  fwdReady = true; var T = Math.min(D - .02, Math.max(0, (target - 1) / FPS));
-  if (T > .05) { fwd.currentTime = T; fwd.addEventListener("seeked", reveal, {once: true}); } else reveal();
-});
+fwd.addEventListener("loadeddata", function(){ fwdReady = true; everShown = true; still.classList.add("off"); });
 fwd.addEventListener("seeked", function(){ if (mode === "f") rev.classList.remove("on"); });
 rev.addEventListener("seeked", function(){ if (mode === "r") rev.classList.add("on"); });
 rev.addEventListener("loadeddata", function(){ revReady = true; });
@@ -405,12 +399,12 @@ function drive(){
   if (gap > .03) {                                         // forward: play the film
     if (mode === "r") { rev.pause(); mode = "f"; fwd.currentTime = t; }
     if (gap > 1.2) { if (!fwd.seeking) { fwd.pause(); fwd.currentTime = T - .15; } return; }   // far behind (a fast scroll or a fling): jump close, then play the last bit
-    if (!fwd.seeking) play(fwd, Math.min(4, Math.max(.6, gap * 10)));
+    if (!fwd.seeking) play(fwd, Math.min(4, Math.max(.6, gap * 1.6)));
   } else if (gap < -.1) {                                  // back: play the reversed copy
     if (revReady) {
       if (mode === "f") { fwd.pause(); mode = "r"; rev.currentTime = D - t; }
       if (gap < -1.2) { if (!rev.seeking) { rev.pause(); rev.currentTime = Math.max(0, D - T - .15); } return; }
-      if (!rev.seeking) play(rev, Math.min(4, Math.max(.6, -gap * 10)));
+      if (!rev.seeking) play(rev, Math.min(4, Math.max(.6, -gap * 1.6)));
     } else { stop(); if (mode === "r") { mode = "f"; } if (!fwd.seeking) fwd.currentTime = T; }
   } else stop();
 }
@@ -427,25 +421,24 @@ function readScroll(){
 function cropX(n){ return n < 142 ? 470 - 20 * n / 142 : n < 250 ? 450 - 60 * (n - 142) / 108 : n < 330 ? 390 + 90 * (n - 250) / 80 : n < 560 ? 480 : Math.min(600, 480 + 120 * (n - 560) / 80); }
 function pan(){
   var pos = "50% 50%";
-  if (SET.k === "tall" && !pics) {
+  if (SET.k === "tall" && !failed) {
     var vis = 1244 * innerWidth / innerHeight, left = cropX(Math.max(0, disp - 1)) + 350 - vis / 2;
     pos = Math.max(0, Math.min(100, left / Math.max(1, 1660 - vis) * 100)).toFixed(2) + "% 50%";
   }
-  if (fwd.style.objectPosition !== pos) { fwd.style.objectPosition = rev.style.objectPosition = pos; if (!pics) still.style.objectPosition = pos; }
+  if (fwd.style.objectPosition !== pos) { fwd.style.objectPosition = rev.style.objectPosition = pos; if (!failed) still.style.objectPosition = pos; }
 }
 var lastFi = -1, lastStill = "";
 function loop(now){
   readScroll();
   if (Math.abs(target - lastTarget) > 1) { lastTarget = target; if (!firstMove) firstMove = now; }
   if (!failed && !everShown && firstMove && now - firstMove > 6000) failed = true;   // the video never came: tell the story with stills
-  pics = failed || !everShown;                              // until the film is on screen, the photos follow the scroll
-  if (!pics) { drive(); disp = Math.max(1, Math.min(N, Math.round(tNow() * FPS) + 1)); }
-  var fi = pics ? Math.round(target) : disp, st = null;
-  if (pics) { STILLS.forEach(function(x){ if (fi >= x[0]) st = x; }); if (st[1] !== lastStill) { lastStill = st[1]; still.src = st[1]; still.classList.remove("off"); } }
+  if (!failed) { drive(); disp = Math.max(1, Math.min(N, Math.round(tNow() * FPS) + 1)); }
+  var fi = failed ? Math.round(target) : disp, st = null;
+  if (failed) { STILLS.forEach(function(x){ if (fi >= x[0]) st = x; }); if (st[1] !== lastStill) { lastStill = st[1]; still.src = st[1]; still.classList.remove("off"); } }
   if (fi !== lastFi) {
     lastFi = fi; pan();
     lines.forEach(function(l){ l.classList.toggle("on", fi >= +l.dataset.a && fi <= +l.dataset.b); });
-    var lab = LABELS[0][1]; LABELS.forEach(function(x){ if (fi >= x[0]) lab = x[1]; }); if (pics) lab = st[2]; if (tag.textContent !== lab) { tag.textContent = lab; tag.style.display = lab ? "" : "none"; }
+    var lab = LABELS[0][1]; LABELS.forEach(function(x){ if (fi >= x[0]) lab = x[1]; }); if (failed) lab = st[2]; if (tag.textContent !== lab) { tag.textContent = lab; tag.style.display = lab ? "" : "none"; }
   }
   requestAnimationFrame(loop);
 }
