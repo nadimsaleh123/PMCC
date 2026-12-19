@@ -179,7 +179,7 @@ export const project = {
   claim: ["One residence", "per floor."],
   sub: "A boutique building of four full-floor, four-bedroom residences on a terraced garden site among the umbrella pines. Developed, managed and built by PMCC.",
   narrative: [
-    "Daher el Souane sits on the green ridge above the Beirut coast, a village of stone houses and pine gardens twenty minutes from the city and a world away from it.",
+    "Daher el Souane sits on the green ridge above the Beirut coast, a village of heritage homes and pine gardens twenty minutes from the city and a world away from it.",
     "On plot 563, A20/partners drew a building that steps with the slope instead of flattening it: sandstone volumes under a terracotta roof, black metal gables glazed to the view, gardens terraced into the hillside.",
     "There are no corridors of doors here. The building holds four apartments, one per floor. Each takes the whole floor and has four bedrooms. Parking sits in the basement, and the elevator serves every level.",
   ],
