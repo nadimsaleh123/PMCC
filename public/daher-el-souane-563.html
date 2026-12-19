@@ -203,6 +203,7 @@ footer{background:var(--night);color:var(--on-2);font-size:13px;padding:24px max
     <p class="lab">The four homes</p>
     <h2 class="h">Pick your floor</h2>
     <p class="p">Tap a plan to enlarge it, or take the 3D tour (needs internet).</p>
+    <p class="p" style="margin-top:14px"><button class="btn" type="button" data-3d="building">See the whole building in 3D</button></p>
     <div class="homes" id="list">
       <article class="home"><button class="plan" type="button" data-zoom="roof" aria-label="Enlarge the plan of The Roof Residence"><img loading="lazy" src="film/pics/plan-roof.webp" alt="Floor plan of The Roof Residence"></button><div class="b"><span class="fl">Top floor</span><h3>The Roof Residence</h3><p class="one">Glazed gable ceilings and two terraces. Nobody above you.</p><div class="stats"><div><b>340 m²</b><span>area, terraces included</span></div><div><b>41 m²</b><span>terraces</span></div><div><b>3</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="roof">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The Roof Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20Roof%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
       <article class="home"><button class="plan" type="button" data-zoom="first" aria-label="Enlarge the plan of The First-Floor Residence"><img loading="lazy" src="film/pics/plan-first.webp" alt="Floor plan of The First-Floor Residence"></button><div class="b"><span class="fl">First floor</span><h3>The First-Floor Residence</h3><p class="one">Longer views over the pines, glass on two sides, no garden to look after.</p><div class="stats"><div><b>342 m²</b><span>area</span></div><div><b>None</b><span>garden</span></div><div><b>4</b><span>parking spaces</span></div></div><div class="acts"><button class="btn" type="button" data-3d="first">3D tour</button><a class="btn ghost" data-wa="Hello PMCC, please send me the price and payment terms for The First-Floor Residence at Daher el Souane 563." href="https://wa.me/9613616222?text=Hello%20PMCC%2C%20please%20send%20me%20the%20price%20and%20payment%20terms%20for%20The%20First-Floor%20Residence%20at%20Daher%20el%20Souane%20563.">Ask the price</a></div></div></article>
@@ -274,11 +275,11 @@ addEventListener("keydown", function(e){ if (e.key === "Escape") closeAll(); });
 document.addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-3d]");
   if (b) {
-    var h = byId(b.getAttribute("data-3d"));
+    var id3 = b.getAttribute("data-3d"), h = id3 === "building" ? { id: "building", name: "The whole building" } : byId(id3);
     if (!HAS_GL) { say("This phone cannot show 3D. Tap the plan instead."); return; }
     document.getElementById("l3d-t").textContent = h.name + " in 3D";
     var fr = document.createElement("iframe"); fr.title = "3D walk-through of " + h.name; fr.setAttribute("allow", "fullscreen");
-    fr.src = "film/3d.html#floor=" + h.id + "&embed=1&tour=1"; l3d.appendChild(fr);
+    fr.src = h.id === "building" ? "film/building.html" : "film/3d.html#floor=" + h.id + "&embed=1&tour=1"; l3d.appendChild(fr);
     l3d.classList.add("on"); document.body.style.overflow = "hidden"; return;
   }
   var z = e.target.closest && e.target.closest("[data-zoom]");
