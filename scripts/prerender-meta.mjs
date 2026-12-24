@@ -112,20 +112,30 @@ console.log("  meta   shell.html; home page is home-page.html");
 // Google a page changed and is worth recrawling — without it, a stale
 // search snippet can linger for weeks after a copy change.
 const today = new Date().toISOString().slice(0, 10);
+// One entry per real page. Add a page here when render.yaml gets its rewrite.
+const urls = [
+  ["/", "monthly", "1.0"],
+  ["/daher-el-souane-563", "weekly", "0.9"],
+  ["/projects", "monthly", "0.8"],
+  ["/general-contracting", "monthly", "0.8"],
+  ["/construction-management", "monthly", "0.8"],
+  ["/project-management", "monthly", "0.8"],
+  ["/restoration", "monthly", "0.8"],
+  ["/villa-construction", "monthly", "0.8"],
+  ["/office-fit-out", "monthly", "0.8"],
+];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE}/</loc>
+${urls
+  .map(
+    ([loc, freq, pri]) => `  <url>
+    <loc>${SITE}${loc}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${SITE}/daher-el-souane-563</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+    <changefreq>${freq}</changefreq>
+    <priority>${pri}</priority>
+  </url>`,
+  )
+  .join("\n")}
 </urlset>
 `;
 await writeFile(path.join(dist, "sitemap.xml"), sitemap, "utf8");
